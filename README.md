@@ -22,3 +22,13 @@ Limitation: cleaner than real support tickets.
 - Baseline (TF-IDF + logistic regression): val macro F1 0.888, train 0.999.
 - Weakest classes are mostly transfer and top-up intents.
 - DistilBERT (5 epochs): val macro F1 0.911, +0.023 over the baseline.
+## Run
+The model file is not in Git, so create it first:
+
+```bash
+uv run python -m ticket_classifier.evaluate
+docker build -t ticket-classifier .
+docker run --rm -p 8000:8000 ticket-classifier
+```
+
+API docs: http://127.0.0.1:8000/docs
